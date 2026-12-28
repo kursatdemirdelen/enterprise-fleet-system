@@ -20,7 +20,7 @@ export function CostChart() {
         <div>
           <h3 className="text-base font-bold text-gray-900">Maliyet Analizi</h3>
           <p className="text-xs text-gray-500">
-            Son 6 aylık bakım ve yakıt giderleri
+            Son 12 aylık bakım ve yakıt giderleri
           </p>
         </div>
         <StatusBadge variant="primary" className="h-6">

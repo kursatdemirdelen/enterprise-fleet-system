@@ -9,6 +9,7 @@ import { Vehicle } from "@/constants/mockData";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { Button } from "@/components/ui/button";
 import { getBrandLogo } from "@/lib/brand-utils";
+import { isMaintenanceDue } from "@/lib/fleet";
 
 interface VehicleCardProps {
   vehicle: Vehicle;
@@ -21,8 +22,7 @@ export function VehicleCard({
   variant = "default",
   className,
 }: VehicleCardProps) {
-  const needsMaintenance =
-    vehicle.currentKm - vehicle.lastMaintenanceKm >= 9000;
+  const needsMaintenance = isMaintenanceDue(vehicle);
   const brandLogo = getBrandLogo(vehicle.brand);
 
   if (variant === "compact") {
@@ -77,7 +77,7 @@ export function VehicleCard({
                 Mesafe
               </p>
               <p className="text-sm font-bold text-gray-900 font-mono">
-                {vehicle.currentKm.toLocaleString()}{" "}
+                {vehicle.currentKm.toLocaleString("tr-TR")}{" "}
                 <span className="text-[10px] text-gray-400">KM</span>
               </p>
             </div>
@@ -130,7 +130,7 @@ export function VehicleCard({
               Güncel KM
             </span>
             <p className="text-lg font-bold text-gray-900 font-mono leading-none">
-              {vehicle.currentKm.toLocaleString()}
+              {vehicle.currentKm.toLocaleString("tr-TR")}
             </p>
           </div>
           <div className="p-3 rounded-xl bg-gray-50/50 border border-gray-100">
@@ -138,7 +138,7 @@ export function VehicleCard({
               Son Bakım
             </span>
             <p className="text-lg font-bold text-gray-900 font-mono leading-none">
-              {vehicle.lastMaintenanceKm.toLocaleString()}
+              {vehicle.lastMaintenanceKm.toLocaleString("tr-TR")}
             </p>
           </div>
         </div>

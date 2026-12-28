@@ -115,13 +115,13 @@ export function FuelAnalysis({ logs, avgConsumption = 0 }: FuelAnalysisProps) {
                     {log.station}
                   </p>
                   <p className="text-[10px] font-bold text-gray-400 uppercase">
-                    {log.date} • {log.km.toLocaleString()} KM
+                    {log.date} • {log.km.toLocaleString("tr-TR")} KM
                   </p>
                 </div>
               </div>
               <div className="text-right">
                 <p className="text-sm font-black text-gray-900">
-                  ₺{log.amount.toLocaleString()}
+                  ₺{log.amount.toLocaleString("tr-TR")}
                 </p>
                 <p className="text-[10px] font-bold text-emerald-600 font-mono">
                   {log.liters} LT

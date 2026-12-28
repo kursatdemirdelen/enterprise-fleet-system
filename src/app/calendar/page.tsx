@@ -1,17 +1,26 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import { addMonths, subMonths, parseISO, isSameDay } from "date-fns";
 import { Plus, Filter } from "lucide-react";
 
 import { VEHICLES_DATA } from "@/constants/mockData";
+import { isMaintenanceSoon } from "@/lib/fleet";
 import { PageHeader } from "@/components/layout/page-header";
 import { PageContainer } from "@/components/layout/page-container";
 import { Button } from "@/components/ui/button";
 import { MaintenanceCalendar } from "@/components/calendar/maintenance-calendar";
 import { DayEventsPanel } from "@/components/calendar/day-events-panel";
 
+const subscribe = () => () => {};
+
 export default function CalendarPage() {
+  // Sayfa derlemede üretilir; takvim bugünün tarihini tarayıcıdan alsın.
+  const isClient = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false
+  );
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState(new Date());
 
@@ -24,9 +33,7 @@ export default function CalendarPage() {
       color: "bg-red-500",
       badge: "danger" as const,
     })),
-    ...VEHICLES_DATA.filter(
-      (v) => v.currentKm - v.lastMaintenanceKm >= 8000
-    ).map((v, i) => ({
+    ...VEHICLES_DATA.filter(isMaintenanceSoon).map((v, i) => ({
       date: new Date(
         new Date().getFullYear(),
         new Date().getMonth(),
@@ -71,19 +78,21 @@ export default function CalendarPage() {
         }
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        <MaintenanceCalendar
-          currentDate={currentDate}
-          selectedDate={selectedDate}
-          events={events}
-          onDateSelect={setSelectedDate}
-          onPrevMonth={prevMonth}
-          onNextMonth={nextMonth}
-          onToday={goToToday}
-        />
+      {isClient && (
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          <MaintenanceCalendar
+            currentDate={currentDate}
+            selectedDate={selectedDate}
+            events={events}
+            onDateSelect={setSelectedDate}
+            onPrevMonth={prevMonth}
+            onNextMonth={nextMonth}
+            onToday={goToToday}
+          />
 
-        <DayEventsPanel selectedDate={selectedDate} events={dayEvents} />
-      </div>
+          <DayEventsPanel selectedDate={selectedDate} events={dayEvents} />
+        </div>
+      )}
     </PageContainer>
   );
 }

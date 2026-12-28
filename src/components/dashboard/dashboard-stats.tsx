@@ -3,26 +3,22 @@
 import React from "react";
 import { Activity, TrendingUp, History } from "lucide-react";
 import { StatCard } from "@/components/cards/stat-card";
-import { VEHICLES_DATA, Vehicle } from "@/constants/mockData";
+import { DRIVERS_DATA, VEHICLES_DATA } from "@/constants/mockData";
 import { useFeatures } from "@/context/feature-context";
+import { isInspectionSoon, isMaintenanceDue } from "@/lib/fleet";
 
 export function DashboardStats() {
   const { hasFeature } = useFeatures();
 
   const totalVehicles = VEHICLES_DATA.length;
 
-  const maintenancePending = VEHICLES_DATA.filter(
-    (v: Vehicle) => v.currentKm - v.lastMaintenanceKm >= 9000
-  ).length;
+  const maintenancePending = VEHICLES_DATA.filter(isMaintenanceDue).length;
 
-  const today = new Date();
-  const inspectionPending = VEHICLES_DATA.filter((v: Vehicle) => {
-    const inspectionDate = new Date(v.inspectionDate);
-    const diffDays = Math.ceil(
-      (inspectionDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)
-    );
-    return diffDays >= 0 && diffDays <= 30;
-  }).length;
+  const inspectionPending = VEHICLES_DATA.filter(isInspectionSoon).length;
+
+  const activeDrivers = DRIVERS_DATA.filter(
+    (d) => d.status === "on_trip"
+  ).length;
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -52,7 +48,7 @@ export function DashboardStats() {
       {hasFeature("drivers") ? (
         <StatCard
           label="Aktif Sürücü"
-          value="18"
+          value={activeDrivers}
           icon={Activity}
           detail="Şu an sahada"
           colorScheme="green"

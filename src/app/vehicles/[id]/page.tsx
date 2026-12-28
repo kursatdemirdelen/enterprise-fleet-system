@@ -22,6 +22,7 @@ import {
 import Link from "next/link";
 import { PageHeader } from "@/components/layout/page-header";
 import { PageContainer } from "@/components/layout/page-container";
+import { dateAtKm } from "@/lib/fleet";
 import { cn } from "@/lib/utils";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { FeatureGuard } from "@/components/auth/feature-guard";
@@ -54,32 +55,46 @@ export default function VehicleDetailPage({ params }: PageProps) {
   const kmSinceMaintenance = vehicle.currentKm - vehicle.lastMaintenanceKm;
   const oilLifePercentage = Math.max(0, 100 - kmSinceMaintenance / 100);
 
+  const km = (value: number) => `${value.toLocaleString("tr-TR")} KM`;
+  // Balata değişimi son bakımla bugünkü kilometre arasına denk gelir.
+  const brakeServiceKm =
+    Math.round((vehicle.lastMaintenanceKm + kmSinceMaintenance * 0.8) / 100) *
+    100;
+
+  const day = (value: number) =>
+    dateAtKm(vehicle, value).toLocaleDateString("tr-TR", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+
   const serviceHistory = [
     {
-      date: "12 Şub 2025",
+      date: day(brakeServiceKm),
       action: "Fren Balatası Değişimi",
-      km: "52,400 KM",
+      km: km(brakeServiceKm),
       type: "Onarım",
       status: "Tamamlandı",
     },
     {
-      date: "10 Oca 2025",
+      date: day(vehicle.lastMaintenanceKm),
       action: "Periyodik Bakım",
-      km: "45,000 KM",
+      km: km(vehicle.lastMaintenanceKm),
       type: "Servis",
       status: "Tamamlandı",
     },
     {
-      date: "05 Kas 2024",
+      date: day(vehicle.lastMaintenanceKm - 5000),
       action: "Lastik Rotasyonu",
-      km: "40,000 KM",
+      km: km(vehicle.lastMaintenanceKm - 5000),
       type: "Bakım",
       status: "Onaylandı",
     },
     {
-      date: "20 Ağu 2024",
+      date: day(vehicle.lastMaintenanceKm - 10000),
       action: "Yağ ve Filtre Değişimi",
-      km: "35,000 KM",
+      km: km(vehicle.lastMaintenanceKm - 10000),
       type: "Servis",
       status: "Tamamlandı",
     },
@@ -139,7 +154,7 @@ export default function VehicleDetailPage({ params }: PageProps) {
               </div>
               <Progress value={oilLifePercentage} className="h-2 bg-gray-100" />
               <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">
-                Son servis üzerinden {kmSinceMaintenance.toLocaleString()} KM
+                Son servis üzerinden {kmSinceMaintenance.toLocaleString("tr-TR")} KM
                 geçti
               </p>
             </div>
