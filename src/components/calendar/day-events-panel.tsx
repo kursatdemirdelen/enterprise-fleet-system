@@ -10,6 +10,8 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { VEHICLES_DATA } from "@/constants/mockData";
+import { isMaintenanceSoon } from "@/lib/fleet";
 import { cn } from "@/lib/utils";
 
 interface CalendarEvent {
@@ -107,8 +109,8 @@ export function DayEventsPanel({ selectedDate, events }: DayEventsPanelProps) {
           Akıllı Bildirimler
         </h3>
         <p className="text-xs text-white/80 mt-2 leading-relaxed relative z-10 font-medium">
-          Bakım zamanı yaklaşan 3 araç için otomatik SMS ve e-posta bildirimleri
-          gönderildi.
+          Bakım zamanı yaklaşan {VEHICLES_DATA.filter(isMaintenanceSoon).length}{" "}
+          araç için otomatik SMS ve e-posta bildirimleri gönderildi.
         </p>
         <Button
           variant="outline"

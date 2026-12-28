@@ -21,6 +21,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import { PageContainer } from "@/components/layout/page-container";
 import { VehicleCard } from "@/components/cards/vehicle-card";
 import { StatCard } from "@/components/cards/stat-card";
+import { isInspectionSoon, isMaintenanceDue } from "@/lib/fleet";
 import { cn } from "@/lib/utils";
 
 export default function VehiclesPage() {
@@ -34,6 +35,8 @@ export default function VehiclesPage() {
       v.model.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
+  const maintenanceDue = VEHICLES_DATA.filter(isMaintenanceDue).length;
+
   const stats = [
     {
       label: "Toplam Filo",
@@ -41,14 +44,24 @@ export default function VehiclesPage() {
       icon: Car,
       color: "blue",
     },
-    { label: "Aktif Kullanım", value: "22", icon: Activity, color: "indigo" },
+    {
+      label: "Kullanıma Hazır",
+      value: VEHICLES_DATA.length - maintenanceDue,
+      icon: Activity,
+      color: "indigo",
+    },
     {
       label: "Bakım Bekleyen",
-      value: "2",
+      value: maintenanceDue,
       icon: AlertTriangle,
       color: "orange",
     },
-    { label: "Yıllık Muayene", value: "1", icon: History, color: "purple" },
+    {
+      label: "Yaklaşan Muayene",
+      value: VEHICLES_DATA.filter(isInspectionSoon).length,
+      icon: History,
+      color: "purple",
+    },
   ] as const;
 
   return (

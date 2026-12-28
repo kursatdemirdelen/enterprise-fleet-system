@@ -26,6 +26,7 @@ export interface Vehicle {
     plate: string;
     brand: string;
     model: string;
+    type: 'car' | 'van' | 'truck';
     lastMaintenanceKm: number;
     currentKm: number;
     inspectionDate: string;
@@ -38,7 +39,7 @@ export interface Vehicle {
     purchaseDate: string; // Purchase Date
 }
 
-// Demo verisi her zaman güncel kalsın diye muayene tarihleri bugüne göre hesaplanır.
+// Demo verisi her zaman güncel kalsın diye muayene ve yakıt tarihleri bugüne göre hesaplanır.
 const daysFromNow = (days: number): string => {
     const d = new Date();
     d.setDate(d.getDate() + days);
@@ -81,9 +82,9 @@ export const DRIVERS_DATA: Driver[] = [
 ];
 
 export const FUEL_LOGS_DATA: FuelLog[] = [
-    { id: "f1", vehicleId: "1", date: "2025-02-10", km: 54100, liters: 45, amount: 1850, station: "Shell - Gebze" },
-    { id: "f2", vehicleId: "1", date: "2025-02-01", km: 53500, liters: 42, amount: 1720, station: "Opet - Kurtköy" },
-    { id: "f3", vehicleId: "2", date: "2025-02-12", km: 124800, liters: 65, amount: 2650, station: "BP - Pendik" },
+    { id: "f1", vehicleId: "3", date: daysFromNow(-3), km: 94300, liters: 45, amount: 1850, station: "Shell - Gebze" },
+    { id: "f2", vehicleId: "3", date: daysFromNow(-11), km: 93700, liters: 42, amount: 1720, station: "Opet - Kurtköy" },
+    { id: "f3", vehicleId: "2", date: daysFromNow(-3), km: 124800, liters: 65, amount: 2650, station: "BP - Pendik" },
 ];
 
 export const VEHICLES_DATA: Vehicle[] = [
@@ -91,6 +92,7 @@ export const VEHICLES_DATA: Vehicle[] = [
         id: "1",
         plate: "34 ABC 123",
         brand: "Tesla",
+        type: "car",
         model: "Model 3",
         lastMaintenanceKm: 45000,
         currentKm: 54200,
@@ -107,6 +109,7 @@ export const VEHICLES_DATA: Vehicle[] = [
         id: "2",
         plate: "34 XYZ 789",
         brand: "Mercedes",
+        type: "van",
         model: "Sprinter",
         lastMaintenanceKm: 120000,
         currentKm: 125000,
@@ -123,6 +126,7 @@ export const VEHICLES_DATA: Vehicle[] = [
         id: "3",
         plate: "06 DEF 456",
         brand: "BMW",
+        type: "car",
         model: "520i",
         lastMaintenanceKm: 85000,
         currentKm: 94500,
@@ -138,6 +142,7 @@ export const VEHICLES_DATA: Vehicle[] = [
         id: "4",
         plate: "35 GHI 901",
         brand: "Audi",
+        type: "car",
         model: "A4",
         lastMaintenanceKm: 30000,
         currentKm: 32000,
@@ -153,6 +158,7 @@ export const VEHICLES_DATA: Vehicle[] = [
         id: "5",
         plate: "16 JKL 234",
         brand: "Volkswagen",
+        type: "van",
         model: "Crafter",
         lastMaintenanceKm: 150000,
         currentKm: 159100,
@@ -168,6 +174,7 @@ export const VEHICLES_DATA: Vehicle[] = [
         id: "6",
         plate: "07 MNO 567",
         brand: "Ford",
+        type: "van",
         model: "Transit",
         lastMaintenanceKm: 200000,
         currentKm: 205000,
@@ -183,6 +190,7 @@ export const VEHICLES_DATA: Vehicle[] = [
         id: "7",
         plate: "34 PRS 111",
         brand: "Toyota",
+        type: "car",
         model: "Corolla",
         lastMaintenanceKm: 60000,
         currentKm: 68500,
@@ -198,6 +206,7 @@ export const VEHICLES_DATA: Vehicle[] = [
         id: "8",
         plate: "01 TUV 222",
         brand: "Hyundai",
+        type: "car",
         model: "i20",
         lastMaintenanceKm: 40000,
         currentKm: 41000,
@@ -213,6 +222,7 @@ export const VEHICLES_DATA: Vehicle[] = [
         id: "9",
         plate: "42 KLM 333",
         brand: "Renault",
+        type: "car",
         model: "Megane",
         lastMaintenanceKm: 95000,
         currentKm: 110000,
@@ -228,6 +238,7 @@ export const VEHICLES_DATA: Vehicle[] = [
         id: "10",
         plate: "34 BUS 444",
         brand: "Isuzu",
+        type: "truck",
         model: "NPR",
         lastMaintenanceKm: 180000,
         currentKm: 195000,
@@ -243,6 +254,7 @@ export const VEHICLES_DATA: Vehicle[] = [
         id: "11",
         plate: "27 SRC 555",
         brand: "Peugeot",
+        type: "car",
         model: "3008",
         lastMaintenanceKm: 50000,
         currentKm: 57500,
@@ -258,6 +270,7 @@ export const VEHICLES_DATA: Vehicle[] = [
         id: "12",
         plate: "33 ADP 666",
         brand: "Fiat",
+        type: "van",
         model: "Doblo",
         lastMaintenanceKm: 130000,
         currentKm: 138500,

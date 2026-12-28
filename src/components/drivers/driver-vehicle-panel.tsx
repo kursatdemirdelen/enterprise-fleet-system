@@ -63,7 +63,7 @@ export function DriverVehiclePanel({ vehicle }: DriverVehiclePanelProps) {
                 Kilometre
               </p>
               <p className="text-sm font-black text-gray-900 font-mono">
-                {vehicle.currentKm.toLocaleString()}
+                {vehicle.currentKm.toLocaleString("tr-TR")}
               </p>
             </div>
             <div className="p-3 rounded-xl bg-gray-50 border border-gray-100">

@@ -6,13 +6,12 @@ import Image from "next/image";
 import { AlertTriangle, Activity } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { VEHICLES_DATA, Vehicle } from "@/constants/mockData";
+import { VEHICLES_DATA } from "@/constants/mockData";
 import { getBrandLogo } from "@/lib/brand-utils";
+import { isMaintenanceDue } from "@/lib/fleet";
 
 export function CriticalAlerts() {
-  const criticalVehicles = VEHICLES_DATA.filter(
-    (v: Vehicle) => v.currentKm - v.lastMaintenanceKm >= 9000
-  );
+  const criticalVehicles = VEHICLES_DATA.filter(isMaintenanceDue);
 
   return (
     <div className="card overflow-hidden">

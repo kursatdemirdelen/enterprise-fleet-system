@@ -4,30 +4,25 @@ import React from "react";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 import { FileBarChart } from "lucide-react";
 import { VEHICLES_DATA } from "@/constants/mockData";
+import { isMaintenanceDue, isMaintenanceSoon } from "@/lib/fleet";
 
 export function FleetHealthChart() {
   const statusData = [
     {
       name: "Operasyonel",
-      value: VEHICLES_DATA.filter(
-        (v) => v.currentKm - v.lastMaintenanceKm < 8000
-      ).length,
+      value: VEHICLES_DATA.filter((v) => !isMaintenanceSoon(v)).length,
       color: "#22c55e",
     },
     {
       name: "Bakım Yaklaştı",
       value: VEHICLES_DATA.filter(
-        (v) =>
-          v.currentKm - v.lastMaintenanceKm >= 8000 &&
-          v.currentKm - v.lastMaintenanceKm < 9500
+        (v) => isMaintenanceSoon(v) && !isMaintenanceDue(v)
       ).length,
       color: "#f59e0b",
     },
     {
       name: "Hemen Servis",
-      value: VEHICLES_DATA.filter(
-        (v) => v.currentKm - v.lastMaintenanceKm >= 9500
-      ).length,
+      value: VEHICLES_DATA.filter(isMaintenanceDue).length,
       color: "#ef4444",
     },
   ];

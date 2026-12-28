@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Vehicle } from "@/constants/mockData";
+import { isMaintenanceDue } from "@/lib/fleet";
 import { cn } from "@/lib/utils";
 import { StatusBadge } from "@/components/ui/status-badge";
 
@@ -48,12 +49,12 @@ export function VehicleSpecs({ vehicle }: VehicleSpecsProps) {
           </span>
           <StatusBadge
             variant={
-              vehicle.currentKm - vehicle.lastMaintenanceKm >= 9000
+              isMaintenanceDue(vehicle)
                 ? "danger"
                 : "success"
             }
           >
-            {vehicle.currentKm - vehicle.lastMaintenanceKm >= 9000
+            {isMaintenanceDue(vehicle)
               ? "Bakım Gerekli"
               : "Operasyonel"}
           </StatusBadge>
